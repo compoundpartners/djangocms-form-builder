@@ -4,6 +4,7 @@ from django.utils.translation import gettext_lazy as _
 default_attr = dict(
     input="form-control",
     label="form-label",
+    legend="form-label",
     div="",
     group="",
 )
