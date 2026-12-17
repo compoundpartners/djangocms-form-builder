@@ -1,5 +1,5 @@
 {% with id=widget.attrs.id %}<div{% if id %} id="{{ id }}"{% endif %}>{% for group, options, index in widget.optgroups %}{% if group %}
-  <div>{{ group }}<div{% if id %} id="{{ id }}_{{ index }}"{% endif %}>{% endif %}{% for option in options %}
-    <div{% if widget.attrs.div_class %} class="{{ widget.attrs.div_class }}"{% endif %}>{% include option.template_name with widget=option %}</div>{% endfor %}{% if group %}
+  <div>{{ group }}<div{% if id %} id="{{ id }}_group_{{ index }}"{% endif %}>{% endif %}{% for option in options %}
+    <div{% if group_class %} class="{{ group_class }}"{% endif %}>{% include "djangocms_form_builder/widgets/input_option.html" with widget=option %}</div>{% endfor %}{% if group %}
   </div></div>{% endif %}{% endfor %}
 </div>{% endwith %}
